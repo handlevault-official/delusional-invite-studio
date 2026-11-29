@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./invite-studio.png" alt="Pink envelope with a heart seal, a letter and photo memories" width="700" />
+<img src="./assets/invite-studio.png" alt="Pink envelope with a heart seal, a letter and photo memories" width="700" />
 
 # 💌 DELUSIONAL & ORGANIZED
 
