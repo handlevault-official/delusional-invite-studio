@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DELUSIONAL & ORGANIZED — Custom Invite & Pen Pal Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* HandleVault theme: Cute Red & Yellow-Green Power */
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['DM Sans','system-ui','sans-serif'] },
+        colors: {
+          rose:   {50:'#FFF0F3',100:'#FFE5EA',200:'#FFB8C6',300:'#FF8FA5',400:'#FF6580',500:'#FF3B5C',600:'#E5294B',700:'#D61F42',800:'#A8183A',900:'#7A1229',950:'#36131B'},
+          pink:   {50:'#FFF0F3',100:'#FFE5EA',200:'#FFB8C6',300:'#FF8FA5',400:'#FF6580',500:'#FF3B5C',600:'#E5294B',700:'#D61F42',800:'#A8183A',900:'#7A1229',950:'#36131B'},
+          emerald:{50:'#F4FCEB',100:'#E7F8CE',200:'#D2F1A6',300:'#B4E86D',400:'#9BE63B',500:'#8AE62E',600:'#68C215',700:'#4A8B14',800:'#356610',900:'#233B16',950:'#17290A'},
+          stone:  {50:'#FFF8F9',100:'#FFF0F3',200:'#F5CED6',300:'#E9B3BE',400:'#B98893',500:'#7A3B49',600:'#6B3441',700:'#55252F',800:'#44202A',900:'#36131B',950:'#24090F'}
+        }
+      } }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* ===== HandleVault Theme ===== */
+    :root {
+      --hv-page:#FFF0F3; --hv-ink:#36131B; --hv-mut:#7A3B49; --hv-line:#FFB8C6;
+      --hv-red:#FF3B5C; --hv-red-soft:#FFE5EA;
+      --hv-green:#8AE62E; --hv-green-deep:#68C215; --hv-green-soft:#E7F8CE;
+    }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top right,#FFE8ED 0,var(--hv-page) 48%,#E9F8D2 100%) fixed;
+      color: var(--hv-ink);
+    }
+    header h1, #heroBoard h2, #controlsColumn h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-weight: 400 !important;
+    }
+    /* Primary buttons = green pill with glow */
+    header a[href="#studio"], #openCheckoutBtn, #generatePenPalReplyBtn,
+    #replyAsPenPalBtn, #confirmOrderBtn, #copyLinkBtn, .style-btn.bg-stone-900 {
+      background: linear-gradient(135deg,var(--hv-green),var(--hv-green-deep)) !important;
+      color: #17290A !important;
+      border-color: #56A80E !important;
+      box-shadow: 0 3px 10px rgba(126,211,33,.28) !important;
+      font-weight: 800;
+    }
+    #openCheckoutBtn:hover, #generatePenPalReplyBtn:hover, #replyAsPenPalBtn:hover,
+    #confirmOrderBtn:hover, #copyLinkBtn:hover, header a[href="#studio"]:hover { filter: brightness(1.05); }
+    /* Cards: pink border */
+    #controlsColumn { border: 1.5px solid var(--hv-line); box-shadow: 0 8px 28px rgba(74,139,20,.08); }
+
+    /* Theme Typography & Card Styles */
+    .theme-clean {
+      font-family: 'DM Sans', sans-serif;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+    .theme-cute {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 100%);
+      border: 3px dashed #ff85b3;
+      box-shadow: 0 12px 0 #ffb3d1;
+    }
+    .theme-aesthetic {
+      font-family: 'Playfair Display', serif;
+      background: #f6efe6;
+      border: 1px solid #d6c5b3;
+      box-shadow: 0 15px 35px rgba(92, 73, 56, 0.12);
+    }
+    .theme-3d {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(145deg, #eef2ff, #e0e7ff);
+      border: 2px solid #ffffff;
+      box-shadow: 12px 12px 24px #c7d2fe, -8px -8px 20px #ffffff;
+    }
+    .theme-pixel {
+      font-family: 'Press Start 2P', monospace;
+      background: #fef9c3;
+      border: 4px solid #18181b;
+      box-shadow: 6px 6px 0px #18181b;
+      line-height: 1.7;
+    }
+
+    /* Customized Seal Shapes */
+    .seal-wax {
+      border-radius: 9999px;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(0,0,0,0.25), 0 6px 14px rgba(0,0,0,0.18);
+      border: 2px dashed rgba(255,255,255,0.55);
+    }
+    .seal-sticker {
+      border-radius: 22px;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.14);
+      border: 2px solid #ffffff;
+    }
+    .seal-pixel {
+      border-radius: 2px;
+      box-shadow: 4px 4px 0px #18181b;
+      border: 2px solid #18181b;
+    }
+    .seal-gloss {
+      border-radius: 9999px;
+      box-shadow: inset 0 4px 8px rgba(255,255,255,0.75), 0 10px 20px rgba(79, 70, 229, 0.25);
+      border: 2px solid rgba(255,255,255,0.9);
+    }
+
+    /* Envelope Seal Break & Letter Reveal Animations */
+    @keyframes popUnseal {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      45% { transform: scale(1.18) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(0.3) rotate(18deg); opacity: 0; }
+    }
+    @keyframes letterSlideUp {
+      0% { transform: translateY(28px) scale(0.97); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .unsealing {
+      animation: popUnseal 0.55s ease forwards;
+    }
+    .letter-reveal {
+      animation: letterSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pinterest Masonry */
+    .masonry {
+      column-count: 2;
+      column-gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .masonry {
+        column-count: 4;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    
+<!-- Top Navigation -->
+<header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="text-xl">💌</span>
+      <div>
+        <h1 class="font-bold tracking-tight text-sm sm:text-base uppercase">DELUSIONAL &amp; ORGANIZED</h1>
+        <p class="text-[11px] text-stone-500">All-Occasion Custom Letters &amp; Pen Pal Studio</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap justify-end">
+      <a href="free.html" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 transition">
+        ✉️ Free
+      </a>
+      <a href="custom.html" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition">
+        🎨 Custom
+      </a>
+      <a href="seasonal.html" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 transition">
+        🎄 Seasonal
+      </a>
+      <a href="partnership.html" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition">
+        🤝 Partnership
+      </a>
+      <a href="#studio" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full bg-stone-900 text-white hover:bg-stone-700 transition">
+        Create Letter
+      </a>
+    </div>
+  </div>
+</header>
+
+  
+  <!-- Hero & Pinterest Inspiration Board -->
+  <section id="heroBoard" class="max-w-6xl mx-auto px-4 pt-8 pb-6">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-rose-100 text-rose-700 mb-3">
+        17+ Occasions • Seal-Break Animation • Pen Pal Reply Loop
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 mb-3">
+        Send a letter—and keep the pen pal thread alive.
+      </h2>
+      <p class="text-sm sm:text-base text-stone-600">
+        Customize your letter type, aesthetic style, receiver vibe, photos, and personalized envelope seal—plus Date & Wedding budget sharing, Q&A, and instant receiver replies ($2–$8).
+      </p>
+    </div>
+
+    <!-- Pinterest-Style Masonry Preview Grid -->
+    <div class="masonry mb-6">
+      <div class="masonry-item rounded-2xl p-4 bg-white border border-stone-200 shadow-sm">
+        <div class="text-xs font-semibold text-stone-400 mb-1">PEN PAL THREAD • REPLY LOOP</div>
+        <p class="font-semibold text-sm mb-2">"Letter #1 → Sealed Reply Back!"</p>
+        <div class="h-20 rounded-xl bg-stone-100 flex items-center justify-center text-2xl">✒️📜💌</div>
+      </div>
+
+      <div class="masonry-item rounded-2xl p-4 bg-pink-50 border-2 border-dashed border-pink-300 shadow-sm">
+        <div class="text-xs font-bold text-pink-600 mb-1">DATE INVITE • BUDGET + Q&A</div>
+        <p class="font-bold text-sm text-pink-900 mb-2">"50/50 or Treat + Dress Code Q&A"</p>
+        <div class="h-28 rounded-xl bg-pink-100 flex items-center justify-center text-3xl">💘🧸🎀</div>
+      </div>
+
+      <div class="masonry-item rounded-2xl p-4 bg-amber-50 border-2 border-stone-900 shadow-[4px_4px_0_#18181b]">
+        <div class="text-[10px] font-bold text-stone-800 mb-1">GAME EVENT / MISSION • $5</div>
+        <p class="text-xs font-bold mb-2">"Squad Raid Tonight — Player 2 Ready?"</p>
+        <div class="h-24 rounded-lg bg-amber-200 flex items-center justify-center text-2xl">👾🕹️⚔️</div>
+      </div>
+
+      <div class="masonry-item rounded-2xl p-4 bg-indigo-50 border border-indigo-200 shadow-md">
+        <div class="text-xs font-bold text-indigo-600 mb-1">WEDDING / LAUNCH • $6</div>
+        <p class="font-semibold text-sm text-indigo-950 mb-2">"VIP Invite + Custom Seal Stamp"</p>
+        <div class="h-24 rounded-xl bg-indigo-100 flex items-center justify-center text-3xl">🕊️💍✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Customizer Studio -->
+  <main id="studio" class="max-w-6xl mx-auto px-4 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-1">
+
+    <!-- Left Controls Panel -->
+    <div id="controlsColumn" class="lg:col-span-5 space-y-5 bg-white p-5 sm:p-6 rounded-3xl border border-stone-200 shadow-sm h-fit">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 id="studioHeading" class="font-bold text-lg">1. Customize Your Letter</h3>
+          <span id="penPalModeBadge" class="hidden text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">
+            ✒️ Pen Pal Reply Mode Active
+          </span>
+        </div>
+        <span id="priceBadge" class="px-3 py-1 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800">
+          Est: $3.00
+        </span>
+      </div>
+
+      <!-- Pen Pal Quoted Context (Visible when replying) -->
+      <div id="replyQuoteEditorBox" class="hidden p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-900">
+            ↩️ Replying to Previous Letter
+          </span>
+          <button type="button" id="cancelReplyModeBtn" class="text-[11px] font-bold text-rose-600 hover:underline">
+            Clear Reply
+          </button>
+        </div>
+        <p id="replyQuoteEditorText" class="text-xs text-indigo-950 italic line-clamp-3"></p>
+      </div>
+
+      <!-- Letter Type / Occasion Selector -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
+          Letter Type / Occasion
+        </label>
+        <select id="letterType" class="w-full rounded-xl border-2 border-stone-900 px-3 py-2.5 text-xs sm:text-sm font-semibold bg-stone-50">
+          <optgroup label="💖 Romance & Celebrations">
+            <option value="date">💘 Date Invite (Special Budget & Q&A)</option>
+            <option value="wedding">🕊️ Wedding Invite (Special Budget & Q&A)</option>
+            <option value="proposal">💍 Proposal</option>
+            <option value="anniversary">🥂 Anniversary</option>
+            <option value="birthday">🎂 Birthday</option>
+            <option value="baby_shower">🍼 Baby Shower</option>
+          </optgroup>
+          <optgroup label="✒️ Pen Pal & Everyday">
+            <option value="penpal">✒️ Pen Pal Letter / Reply</option>
+            <option value="greetings">☀️ Greetings</option>
+            <option value="regards">🌿 Warm Regards</option>
+            <option value="rip">🕯️ RIP / Condolence Message</option>
+            <option value="custom">✍️ Custom / Freeform</option>
+          </optgroup>
+          <optgroup label="🚀 Career, Launch & Events">
+            <option value="launch">🚀 Product / Brand Launch</option>
+            <option value="milestone">🏆 Milestone / Achievement</option>
+            <option value="career">💼 Career / New Role</option>
+            <option value="business">🤝 Business Proposal</option>
+            <option value="mission">🎯 Mission / Project Kickoff</option>
+            <option value="event">🎟️ General Event / Party</option>
+            <option value="game_event">🎮 Game Event / Guild Invite</option>
+          </optgroup>
+        </select>
+        <p id="toneHintText" class="text-[11px] text-stone-500 mt-1">
+          Date & Wedding automatically unlock Budget Sharing & Q&A below.
+        </p>
+      </div>
+
+      <!-- Special Date & Wedding Controls (Budget Sharing + Q&A) -->
+      <div id="specialDateWeddingBox" class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-pink-950">
+            ✨ Date & Wedding Extras
+          </span>
+          <span id="specialModeTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-200 text-pink-900">
+            DATE MODE
+          </span>
+        </div>
+
+        <!-- Budget Sharing -->
+        <div class="space-y-2 bg-white/80 p-3 rounded-xl border border-pink-100">
+          <label class="block text-[11px] font-bold uppercase text-stone-700">💸 Budget Sharing Setup</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Split / Plan Type</label>
+              <select id="budgetSplitType" class="w-full rounded-lg border border-stone-300 px-2 py-1.5 text-xs bg-white">
+                <option value="50/50 Split">50/50 Split</option>
+                <option value="Host Treats">Host Treats</option>
+                <option value="Shared Pot / Ambahan">Shared Pot / Ambahan</option>
+                <option value="Custom Ratio">Custom Ratio</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Estimated Budget</label>
+              <input id="budgetAmount" type="text" value="₱1,500" placeholder="e.g. ₱1,500 or $120" class="w-full rounded-lg border border-stone-300 px-2 py-1.5 text-xs bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Budget Note</label>
+            <input id="budgetNote" type="text" value="Covers food, coffee, and commute—no pressure!" class="w-full rounded-lg border border-stone-300 px-2 py-1.5 text-xs bg-white" />
+          </div>
+        </div>
+
+        <!-- Q&A Builder -->
+        <div class="space-y-2 bg-white/80 p-3 rounded-xl border border-pink-100">
+          <label class="block text-[11px] font-bold uppercase text-stone-700">❓ Quick Q&A for Receiver</label>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Question 1</label>
+            <input id="qaQ1" type="text" value="What's the vibe / dress code?" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-xs bg-white mb-1" />
+            <input id="qaA1" type="text" value="Smart casual & comfy shoes." class="w-full rounded-lg border border-stone-300 px-2 py-1 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Question 2</label>
+            <input id="qaQ2" type="text" value="Any food cravings or allergies?" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-xs bg-white mb-1" />
+            <input id="qaA2" type="text" value="Tell me your top 2 picks so I can reserve!" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-xs bg-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Style Selector -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+          Aesthetic Style
+        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="styleButtons">
+          <button type="button" data-style="clean" data-cost="0" class="style-btn px-3 py-2 rounded-xl border-2 border-stone-900 bg-stone-900 text-white text-xs font-semibold">
+            🤍 Clean ($2)
+          </button>
+          <button type="button" data-style="cute" data-cost="1" class="style-btn px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-400 text-xs font-semibold">
+            🎀 Cute (+$1)
+          </button>
+          <button type="button" data-style="aesthetic" data-cost="1" class="style-btn px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-400 text-xs font-semibold">
+            🕯️ Aesthetic (+$1)
+          </button>
+          <button type="button" data-style="3d" data-cost="2" class="style-btn px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-400 text-xs font-semibold">
+            🫧 3D Pop (+$2)
+          </button>
+          <button type="button" data-style="pixel" data-cost="2" class="style-btn px-3 py-2 rounded-xl border border-stone-200 hover:border-stone-400 text-xs font-semibold">
+            👾 Pixel (+$2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Inclusive Receiver & Envelope Color -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
+            Receiver Vibe / Gender
+          </label>
+          <select id="receiverPersona" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium bg-white">
+            <option value="👩 Female / Femme">👩 Female / Femme</option>
+            <option value="👨 Male / Masc">👨 Male / Masc</option>
+            <option value="🏳️‍🌈 Gay / Queer Fab">🏳️‍🌈 Gay / Queer Fab</option>
+            <option value="🧢 Tomboy / Soft Masc">🧢 Tomboy / Soft Masc</option>
+            <option value="✨ Any Gender / Neutral">✨ Any Gender / Neutral</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">
+            Envelope Header Tone
+          </label>
+          <select id="envelopeColor" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium bg-white">
+            <option value="rose">🌸 Blush Rose</option>
+            <option value="cream">📜 Vintage Gold</option>
+            <option value="sky">💎 3D Sky Blue</option>
+            <option value="midnight">🖤 Midnight Velvet</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Customized Seal Builder -->
+      <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-rose-900">
+            🔏 Customized Envelope Seal
+          </label>
+          <span class="text-[11px] text-rose-700 font-semibold">Stamp + Initials</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Seal Shape</label>
+            <select id="sealShape" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs">
+              <option value="wax">Wax Stamp</option>
+              <option value="sticker">Cute Sticker</option>
+              <option value="gloss">3D Gloss</option>
+              <option value="pixel">Pixel Block</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Seal Icon</label>
+            <select id="sealIcon" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs">
+              <option value="💘">💘 Heart</option>
+              <option value="✒️">✒️ Pen Pal</option>
+              <option value="🕊️">🕊️ Dove</option>
+              <option value="💍">💍 Ring</option>
+              <option value="🥂">🥂 Toast</option>
+              <option value="🎂">🎂 Cake</option>
+              <option value="🍼">🍼 Baby</option>
+              <option value="🚀">🚀 Rocket</option>
+              <option value="🏆">🏆 Trophy</option>
+              <option value="💼">💼 Briefcase</option>
+              <option value="🤝">🤝 Handshake</option>
+              <option value="🎯">🎯 Target</option>
+              <option value="🎟️">🎟️ Pass</option>
+              <option value="👾">👾 Pixel</option>
+              <option value="☀️">☀️ Sun</option>
+              <option value="🌿">🌿 Leaf</option>
+              <option value="🕯️">🕯️ Candle</option>
+              <option value="💌">💌 Letter</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">Seal Tag (1–4)</label>
+            <input id="sealTag" type="text" maxlength="4" value="DATE" placeholder="D&O" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold uppercase text-center" />
+          </div>
+        </div>
+      </div>
+
+       <!-- Names & Message -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">To (Receiver)</label>
+          <input id="toName" type="text" value="My Favorite Person" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">From (You)</label>
+          <input id="fromName" type="text" value="Your Secret Admirer" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-stone-600 mb-1">Letter Headline / Invite Title</label>
+        <input id="letterTitle" type="text" value="Official Date Invite 💘" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-stone-600 mb-1">Your Message</label>
+        <textarea id="letterBody" rows="4" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm">I planned a little get-together just for the two of us. Pick your favorite outfit, bring your appetite, and let me know what time works best for you!</textarea>
+      </div>
+
+      <!-- Custom Photo Upload (+$1 per photo up to $3) -->
+      <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs font-bold text-stone-800">📸 Add Custom Pictures (+$1/photo, max 3)</label>
+          <button type="button" id="clearPhotosBtn" class="text-[11px] text-rose-600 font-semibold hidden">Clear</button>
+        </div>
+        <input id="photoUpload" type="file" accept="image/*" multiple class="block w-full text-xs text-stone-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-stone-900 file:text-white hover:file:bg-stone-700 cursor-pointer" />
+        <p class="text-[11px] text-stone-500 mt-1">Photos appear as polaroid memories inside the receiver's letter.</p>
+      </div>
+
+      <!-- Email Delivery Add-on (+$1) -->
+      <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="emailDeliveryToggle" type="checkbox" checked class="rounded text-stone-900 w-4 h-4" />
+          <span class="text-xs font-bold text-stone-900">📨 Official Email Dispatch (+$1.00)</span>
+        </label>
+        <input id="receiverEmail" type="email" placeholder="receiver@email.com" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs" />
+      </div>
+
+      <!-- Price Breakdown Box -->
+      <div id="pricingSummaryBox" class="p-4 rounded-2xl bg-stone-900 text-white space-y-1.5">
+        <div class="flex justify-between text-xs text-stone-300">
+          <span>Base Custom Letter + Envelope Seal</span>
+          <span>$2.00</span>
+        </div>
+        <div class="flex justify-between text-xs text-stone-300">
+          <span>Style & Customization Add-on</span>
+          <span id="styleAddonText">+$0.00</span>
+        </div>
+        <div class="flex justify-between text-xs text-stone-300">
+          <span>Custom Photos (<span id="photoCountText">0</span>/3)</span>
+          <span id="photoAddonText">+$0.00</span>
+        </div>
+        <div class="flex justify-between text-xs text-stone-300">
+          <span>Email Dispatch</span>
+          <span id="emailAddonText">+$1.00</span>
+        </div>
+        <div class="border-t border-stone-700 pt-2 flex justify-between items-center font-bold text-base">
+          <span>Total Ko-fi Estimate ($2–$8)</span>
+          <span id="totalPriceText" class="text-emerald-400 text-lg">$3.00</span>
+        </div>
+      </div>
+
+      <!-- Standard Ko-fi Checkout CTA -->
+      <button type="button" id="openCheckoutBtn" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-200 transition">
+        Proceed to Ko-fi & Send Letter →
+      </button>
+
+      <!-- Free Instant Pen Pal Reply Link Button (Shown in Pen Pal Reply Mode) -->
+      <button type="button" id="generatePenPalReplyBtn" class="hidden w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-200 transition">
+        ✒️ Generate Sealed Pen Pal Reply Link (Free) →
+      </button>
+    </div>
+
+    <!-- Right Interactive Envelope & Live Preview -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">2. Receiver Envelope & Live Preview</h3>
+        <button type="button" id="replayEnvelopeBtn" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-stone-300 hover:bg-stone-100 transition">
+          🔁 Seal & Replay Animation
+        </button>
+      </div>
+
+      <!-- Interactive Envelope Shell -->
+      <div id="envelopeBox" class="relative rounded-3xl p-4 sm:p-6 bg-gradient-to-br from-rose-100 via-amber-50 to-indigo-100 border border-stone-200 shadow-inner min-h-[420px]">
+
+        <!-- Sealed Envelope Overlay (Clickable to Break Seal & Animate Open) -->
+        <div id="sealedOverlay" class="hidden flex-col items-center justify-center text-center py-14 px-4 rounded-2xl bg-white/85 backdrop-blur-sm border border-stone-200">
+          <p class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">
+            You Received a Sealed Envelope
+          </p>
+          <p id="sealedRecipientText" class="text-lg font-extrabold text-stone-900 mb-5">
+            For: My Favorite Person
+          </p>
+
+          <button type="button" id="breakSealBtn" class="seal-wax px-6 py-4 bg-rose-600 hover:bg-rose-500 text-white flex flex-col items-center gap-1 transition cursor-pointer">
+            <span id="overlaySealIcon" class="text-3xl leading-none">💘</span>
+            <span id="overlaySealTag" class="text-xs font-extrabold tracking-widest uppercase">DATE</span>
+          </button>
+
+          <p class="text-xs text-stone-500 mt-4 animate-pulse">
+            Tap the seal to break & open your letter ✨
+          </p>
+        </div>
+
+        <!-- Opened Envelope + Letter Content -->
+        <div id="openedEnvelopeContent">
+          <!-- Envelope Header Flap with Custom Seal -->
+          <div id="envelopeHeader" class="mb-4 p-4 rounded-2xl bg-rose-200/80 border border-rose-300 flex items-center justify-between gap-3">
+            <div>
+              <span id="previewTypeBadge" class="text-[11px] font-bold uppercase tracking-wider block">💘 Date Invite</span>
+              <span id="previewPersonaBadge" class="text-xs font-semibold opacity-80">👩 Female / Femme</span>
+            </div>
+
+            <!-- Customized Seal Badge -->
+            <div id="customSealBadge" class="seal-wax px-3.5 py-2 bg-rose-600 text-white flex items-center gap-1.5 transition-all duration-200">
+              <span id="previewSealIcon" class="text-base leading-none">💘</span>
+              <span id="previewSealTag" class="text-[11px] font-extrabold tracking-wider uppercase leading-none">DATE</span>
+            </div>
+          </div>
+
+          <!-- Actual Customized Letter Card -->
+          <div id="letterPreviewCard" class="theme-clean rounded-2xl p-6 sm:p-8 transition-all duration-300">
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-current/10">
+              <div>
+                <p class="text-xs opacity-70">To:</p>
+                <p id="previewTo" class="font-bold text-base">My Favorite Person</p>
+              </div>
+              <span id="previewPersonaPill" class="px-3 py-1 rounded-full text-xs font-semibold bg-black/5">
+                👩 Female / Femme
+              </span>
+            </div>
+
+            <!-- Pen Pal Thread Quote Block (Shown when letter is a reply) -->
+            <div id="previewReplyQuoteBox" class="hidden mb-5 p-3.5 rounded-xl bg-black/5 border-l-4 border-current/40 text-xs space-y-1">
+              <p id="previewReplyQuoteHeader" class="font-bold opacity-75">↩️ In Reply To Previous Letter:</p>
+              <p id="previewReplyQuoteBody" class="italic opacity-90 whitespace-pre-line"></p>
+            </div>
+
+            <h4 id="previewTitle" class="text-xl sm:text-2xl font-bold mb-4">
+              Official Date Invite 💘
+            </h4>
+
+            <p id="previewBody" class="text-sm sm:text-base whitespace-pre-line leading-relaxed mb-6">
+              I planned a little get-together just for the two of us. Pick your favorite outfit, bring your appetite, and let me know what time works best for you!
+            </p>
+
+            <!-- Special Date & Wedding Section: Budget Sharing + Q&A -->
+            <div id="previewDateWeddingSection" class="mb-6 p-4 rounded-2xl bg-black/5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-current/10 pb-2">
+                <span id="previewSpecialHeading" class="text-xs font-extrabold uppercase tracking-wider">
+                  💘 Date Budget Sharing & Q&A
+                </span>
+                <span id="previewBudgetPill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 text-stone-900">
+                  50/50 Split • ₱1,500
+                </span>
+              </div>
+
+              <p id="previewBudgetNote" class="text-xs sm:text-sm opacity-90">
+                Covers food, coffee, and commute—no pressure!
+              </p>
+
+              <!-- Q&A List -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-white/75 text-stone-900">
+                  <p id="previewQ1" class="text-xs font-bold mb-1">Q: What's the vibe / dress code?</p>
+                  <p id="previewA1" class="text-xs text-stone-600">A: Smart casual & comfy shoes.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/75 text-stone-900">
+                  <p id="previewQ2" class="text-xs font-bold mb-1">Q: Any food cravings or allergies?</p>
+                  <p id="previewA2" class="text-xs text-stone-600">A: Tell me your top 2 picks so I can reserve!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uploaded Polaroid Photos Grid -->
+            <div id="previewPhotosGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 hidden"></div>
+
+            <div class="pt-4 border-t border-current/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs opacity-70">Sincerely,</p>
+                <p id="previewFrom" class="font-bold text-sm">Your Secret Admirer</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="previewMiniSealTag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-black/5">DATE</span>
+                <span id="previewCornerIcon" class="text-xl">💘</span>
+              </div>
+            </div>
+
+            <!-- Receiver Pen Pal Reply Action Bar -->
+            <div class="mt-6 pt-4 border-t border-dashed border-current/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span class="text-xs opacity-75">Want to write back and seal your own reply?</span>
+              <button type="button" id="replyAsPenPalBtn" class="w-full sm:w-auto px-4 py-2.5 rounded-full bg-stone-900 text-white hover:bg-stone-700 text-xs font-bold shadow-sm transition">
+                ✍️ Write Pen Pal Reply Back
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ko-fi Checkout & Send Modal (Also supports Free Pen Pal Reply Link) -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="modalHeading" class="font-extrabold text-lg">Complete Your Ko-fi Send</h3>
+        <button type="button" id="closeModalBtn" class="text-stone-400 hover:text-stone-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div id="modalPaidInstructions" class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm space-y-1">
+        <p class="font-bold text-rose-950">Estimated Custom Price: <span id="modalPrice" class="text-lg underline">$3.00</span></p>
+        <p class="text-xs text-rose-800">
+          1. Click the Ko-fi button below and enter the exact amount (<strong id="modalPriceInline">$3.00</strong>).<br>
+          2. Include your receiver's name or email in your Ko-fi note.<br>
+          3. Paste your Ko-fi receipt/name below to unlock your shareable envelope link!
+        </p>
+      </div>
+
+      <!-- PALITAN ANG LINK NA ITO NG SARILI MONG KO-FI URL -->
+      <a id="kofiPayLink" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer"
+         class="block w-full text-center py-3 rounded-xl bg-[#29abe0] hover:bg-[#1e96c8] text-white font-bold text-sm transition">
+        ☕ <span id="modalKofiCtaText">Pay <span id="modalKofiBtnPrice">$3.00</span> on Ko-fi</span>
+      </a>
+
+      <div id="modalRefBox" class="space-y-2 pt-2 border-t border-stone-100">
+        <label class="block text-xs font-bold text-stone-700">Ko-fi Transaction / Supporter Name</label>
+        <input id="kofiRefInput" type="text" placeholder="e.g. Juan D. / Ko-fi #1024" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs" />
+        <button type="button" id="confirmOrderBtn" class="w-full py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs">
+          Confirm & Generate Shareable Envelope Link
+        </button>
+      </div>
+
+      <div id="shareResultBox" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+        <p class="text-xs font-bold text-emerald-900">✅ Ready to Send! Copy your custom sealed envelope link:</p>
+        <input id="generatedShareUrl" type="text" readonly class="w-full text-[11px] bg-white border border-emerald-300 rounded-lg px-2 py-1.5" />
+        <button type="button" id="copyLinkBtn" class="w-full py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">
+          Copy Envelope Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const occasionTemplates = {
+      date: {
+        label: "💘 Date Invite",
+        title: "Official Date Invite 💘",
+        body: "I planned a little get-together just for the two of us. Pick your favorite outfit, bring your appetite, and let me know what time works best for you!",
+        icon: "💘",
+        tag: "DATE",
+        sealShape: "sticker",
+        recommendedStyle: "cute",
+        seal: "rose",
+        budgetSplit: "50/50 Split",
+        budgetAmount: "₱1,500",
+        budgetNote: "Covers food, coffee, and commute—no pressure!",
+        q1: "What's the vibe / dress code?",
+        a1: "Smart casual & comfy shoes.",
+        q2: "Any food cravings or allergies?",
+        a2: "Tell me your top 2 picks so I can reserve!"
+      },
+      wedding: {
+        label: "🕊️ Wedding Invite",
+        title: "Save The Date — We're Getting Married! 🕊️",
+        body: "Together with our families, we joyfully invite you to celebrate our wedding day. Your presence would mean the world to us as we begin this new chapter.",
+        icon: "🕊️",
+        tag: "WED",
+        sealShape: "wax",
+        recommendedStyle: "aesthetic",
+        seal: "cream",
+        budgetSplit: "Shared Pot / Ambahan",
+        budgetAmount: "₱150,000",
+        budgetNote: "Your presence is our main gift; optional gift/contribution guide below.",
+        q1: "What is the wedding motif & attire?",
+        a1: "Warm ivory, sage & earth tones — formal/semi-formal.",
+        q2: "Can I bring a plus-one or confirm headcount?",
+        a2: "Please RSVP with your exact headcount before the deadline."
+      },
+      penpal: {
+        label: "✒️ Pen Pal Letter",
+        title: "Pen Pal Dispatch: Writing Back To You ✒️",
+        body: "Loved reading your note! Here is my update from this side of the screen—can't wait to hear what you think next.",
+        icon: "✒️",
+        tag: "PALS",
+        sealShape: "wax",
+        recommendedStyle: "aesthetic",
+        seal: "cream"
+      },
+      proposal: {
+        label: "💍 Proposal",
+        title: "A Forever Question For You 💍",
+        body: "Every day with you feels like my favorite chapter. Meet me at our special spot—there is a question I have been waiting my whole life to ask you.",
+        icon: "💍",
+        tag: "YES?",
+        sealShape: "wax",
+        recommendedStyle: "aesthetic",
+        seal: "cream"
+      },
+      anniversary: {
+        label: "🥂 Anniversary",
+        title: "Happy Anniversary, My Love 🥂",
+        body: "Another year of laughs, late-night talks, and growing together. Thank you for being my constant and my favorite adventure.",
+        icon: "🥂",
+        tag: "US",
+        sealShape: "wax",
+        recommendedStyle: "aesthetic",
+        seal: "rose"
+      },
+      birthday: {
+        label: "🎂 Birthday",
+        title: "Happy Birthday! Level Up Unlocked 🎂",
+        body: "Wishing you the brightest year ahead filled with big wins, good health, and everything you've been manifesting. Let's celebrate soon!",
+        icon: "🎂",
+        tag: "B-DAY",
+        sealShape: "sticker",
+        recommendedStyle: "cute",
+        seal: "rose"
+      },
+      baby_shower: {
+        label: "🍼 Baby Shower",
+        title: "Oh Baby! You're Invited to Our Baby Shower 🍼",
+        body: "A tiny bundle of joy is on the way! Come join us for games, treats, and warm wishes as we celebrate our growing family.",
+        icon: "🍼",
+        tag: "BABY",
+        sealShape: "sticker",
+        recommendedStyle: "cute",
+        seal: "sky"
+      },
+      launch: {
+        label: "🚀 Product / Brand Launch",
+        title: "You're on the VIP Launch List 🚀",
+        body: "After months of building behind the scenes, we are officially launching! Join us for the first look, exclusive perks, and celebration.",
+        icon: "🚀",
+        tag: "LIVE",
+        sealShape: "gloss",
+        recommendedStyle: "3d",
+        seal: "sky"
+      },
+      milestone: {
+        label: "🏆 Milestone / Achievement",
+        title: "Cheers to This Huge Milestone! 🏆",
+        body: "You worked hard for this moment and earned every bit of it. So proud of how far you've come—here's to even bigger chapters ahead!",
+        icon: "🏆",
+        tag: "WIN",
+        sealShape: "gloss",
+        recommendedStyle: "3d",
+        seal: "cream"
+      },
+      career: {
+        label: "💼 Career / New Role",
+        title: "Congratulations on Your New Chapter 💼",
+        body: "Wishing you confidence, clarity, and success as you step into this exciting new career opportunity. They are lucky to have you on board!",
+        icon: "💼",
+        tag: "PRO",
+        sealShape: "wax",
+        recommendedStyle: "clean",
+        seal: "midnight"
+      },
+      business: {
+        label: "🤝 Business Proposal",
+        title: "Partnership & Collaboration Proposal 🤝",
+        body: "I admire your work and would love to explore a potential collaboration between our teams. Let's schedule a brief call this week to share ideas.",
+        icon: "🤝",
+        tag: "DEAL",
+        sealShape: "wax",
+        recommendedStyle: "clean",
+        seal: "midnight"
+      },
+      mission: {
+        label: "🎯 Mission / Project Kickoff",
+        title: "Mission Briefing: Operation Starts Now 🎯",
+        body: "You have been selected for our upcoming mission. Review the details, gear up, and confirm your readiness before launch.",
+        icon: "🎯",
+        tag: "GO",
+        sealShape: "gloss",
+        recommendedStyle: "3d",
+        seal: "midnight"
+      },
+      event: {
+        label: "🎟️ General Event / Party",
+        title: "VIP Pass: You're Invited! 🎟️",
+        body: "Good music, great company, and unforgettable memories await. Save your spot and let us know if you can make it!",
+        icon: "🎟️",
+        tag: "VIP",
+        sealShape: "sticker",
+        recommendedStyle: "3d",
+        seal: "sky"
+      },
+      game_event: {
+        label: "🎮 Game Event / Guild Invite",
+        title: "QUEST ALERT: Squad Raid Tonight 🎮",
+        body: "Ready your loadout! Our party is assembling for tonight's special event. Log in on time—loot and glory await.",
+        icon: "👾",
+        tag: "GG",
+        sealShape: "pixel",
+        recommendedStyle: "pixel",
+        seal: "midnight"
+      },
+      greetings: {
+        label: "☀️ Greetings",
+        title: "Sending Warm Greetings Your Way ☀️",
+        body: "Just wanted to drop a quick note to brighten your day and remind you that you're appreciated. Hope everything is going smoothly!",
+        icon: "☀️",
+        tag: "HI",
+        sealShape: "sticker",
+        recommendedStyle: "clean",
+        seal: "cream"
+      },
+      regards: {
+        label: "🌿 Warm Regards",
+        title: "With Warmest Regards 🌿",
+        body: "Thank you for your kindness, time, and continued support. Wishing you peace and good fortune in all your endeavors.",
+        icon: "🌿",
+        tag: "NOTE",
+        sealShape: "wax",
+        recommendedStyle: "aesthetic",
+        seal: "cream"
+      },
+      rip: {
+        label: "🕯️ RIP / Condolence Message",
+        title: "In Loving Memory & Heartfelt Condolences 🕯️",
+        body: "Please accept my deepest sympathies during this difficult time. Holding you and your family in my thoughts and prayers, and honoring a life that touched so many.",
+        icon: "🕯️",
+        tag: "RIP",
+        sealShape: "wax",
+        recommendedStyle: "clean",
+        seal: "midnight"
+      },
+      custom: {
+        label: "✍️ Custom / Freeform",
+        title: "A Special Letter For You ✉️",
+        body: "Write your own personal message, invitation, or announcement right here.",
+        icon: "💌",
+        tag: "D&O",
+        sealShape: "wax",
+        recommendedStyle: "clean",
+        seal: "rose"
+      }
+    };
+
+    let selectedStyle = 'clean';
+    let styleCost = 0;
+    let uploadedPhotos = [];
+    let isPenPalReplyMode = false;
+    let quotedPreviousLetter = null; // { from, title, snippet, turn }
+
+    // Controls
+    const letterType = document.getElementById('letterType');
+    const specialDateWeddingBox = document.getElementById('specialDateWeddingBox');
+    const specialModeTag = document.getElementById('specialModeTag');
+    const budgetSplitType = document.getElementById('budgetSplitType');
+    const budgetAmount = document.getElementById('budgetAmount');
+    const budgetNote = document.getElementById('budgetNote');
+    const qaQ1 = document.getElementById('qaQ1');
+    const qaA1 = document.getElementById('qaA1');
+    const qaQ2 = document.getElementById('qaQ2');
+    const qaA2 = document.getElementById('qaA2');
+
+    const styleBtns = document.querySelectorAll('.style-btn');
+    const receiverPersona = document.getElementById('receiverPersona');
+    const envelopeColor = document.getElementById('envelopeColor');
+    const sealShape = document.getElementById('sealShape');
+    const sealIcon = document.getElementById('sealIcon');
+    const sealTag = document.getElementById('sealTag');
+    const toName = document.getElementById('toName');
+    const fromName = document.getElementById('fromName');
+    const letterTitle = document.getElementById('letterTitle');
+    const letterBody = document.getElementById('letterBody');
+    const photoUpload = document.getElementById('photoUpload');
+    const clearPhotosBtn = document.getElementById('clearPhotosBtn');
+    const emailDeliveryToggle = document.getElementById('emailDeliveryToggle');
+    const receiverEmail = document.getElementById('receiverEmail');
+    const toneHintText = document.getElementById('toneHintText');
+
+    // Pen Pal Reply UI Controls
+    const penPalModeBadge = document.getElementById('penPalModeBadge');
+    const replyQuoteEditorBox = document.getElementById('replyQuoteEditorBox');
+    const replyQuoteEditorText = document.getElementById('replyQuoteEditorText');
+    const cancelReplyModeBtn = document.getElementById('cancelReplyModeBtn');
+    const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+    const generatePenPalReplyBtn = document.getElementById('generatePenPalReplyBtn');
+
+    // Envelope & Preview Elements
+    const sealedOverlay = document.getElementById('sealedOverlay');
+    const openedEnvelopeContent = document.getElementById('openedEnvelopeContent');
+    const sealedRecipientText = document.getElementById('sealedRecipientText');
+    const breakSealBtn = document.getElementById('breakSealBtn');
+    const overlaySealIcon = document.getElementById('overlaySealIcon');
+    const overlaySealTag = document.getElementById('overlaySealTag');
+
+    const letterPreviewCard = document.getElementById('letterPreviewCard');
+    const envelopeHeader = document.getElementById('envelopeHeader');
+    const customSealBadge = document.getElementById('customSealBadge');
+    const previewSealIcon = document.getElementById('previewSealIcon');
+    const previewSealTag = document.getElementById('previewSealTag');
+    const previewMiniSealTag = document.getElementById('previewMiniSealTag');
+    const previewTypeBadge = document.getElementById('previewTypeBadge');
+    const previewPersonaBadge = document.getElementById('previewPersonaBadge');
+    const previewPersonaPill = document.getElementById('previewPersonaPill');
+    const previewTo = document.getElementById('previewTo');
+    const previewFrom = document.getElementById('previewFrom');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewBody = document.getElementById('previewBody');
+    const previewCornerIcon = document.getElementById('previewCornerIcon');
+    const previewPhotosGrid = document.getElementById('previewPhotosGrid');
+    const previewReplyQuoteBox = document.getElementById('previewReplyQuoteBox');
+    const previewReplyQuoteHeader = document.getElementById('previewReplyQuoteHeader');
+    const previewReplyQuoteBody = document.getElementById('previewReplyQuoteBody');
+
+    // Special Date & Wedding Preview Elements
+    const previewDateWeddingSection = document.getElementById('previewDateWeddingSection');
+    const previewSpecialHeading = document.getElementById('previewSpecialHeading');
+    const previewBudgetPill = document.getElementById('previewBudgetPill');
+    const previewBudgetNote = document.getElementById('previewBudgetNote');
+    const previewQ1 = document.getElementById('previewQ1');
+    const previewA1 = document.getElementById('previewA1');
+    const previewQ2 = document.getElementById('previewQ2');
+    const previewA2 = document.getElementById('previewA2');
+
+    // Price Elements
+    const priceBadge = document.getElementById('priceBadge');
+    const styleAddonText = document.getElementById('styleAddonText');
+    const photoCountText = document.getElementById('photoCountText');
+    const photoAddonText = document.getElementById('photoAddonText');
+    const emailAddonText = document.getElementById('emailAddonText');
+    const totalPriceText = document.getElementById('totalPriceText');
+
+    function isDateOrWedding() {
+      return letterType.value === 'date' || letterType.value === 'wedding';
+    }
+
+    function setActiveStyleButton(styleName) {
+      styleBtns.forEach(btn => {
+        if (btn.dataset.style === styleName) {
+          btn.classList.remove('border', 'border-stone-200');
+          btn.classList.add('border-2', 'border-stone-900', 'bg-stone-900', 'text-white');
+          selectedStyle = btn.dataset.style;
+          styleCost = parseInt(btn.dataset.cost, 10);
+        } else {
+          btn.classList.remove('border-2', 'border-stone-900', 'bg-stone-900', 'text-white');
+          btn.classList.add('border', 'border-stone-200');
+        }
+      });
+    }
+
+    function calculatePrice() {
+      if (isPenPalReplyMode) {
+        priceBadge.textContent = 'Pen Pal Reply: FREE';
+        return 0;
+    }
+      const base = 2;
+      const photoCost = uploadedPhotos.length * 1;
+      const emailCost = emailDeliveryToggle.checked ? 1 : 0;
+      const total = Math.min(8, Math.max(2, base + styleCost + photoCost + emailCost));
+
+      styleAddonText.textContent = `+$${styleCost.toFixed(2)}`;
+      photoCountText.textContent = uploadedPhotos.length;
+      photoAddonText.textContent = `+$${photoCost.toFixed(2)}`;
+      emailAddonText.textContent = `+$${emailCost.toFixed(2)}`;
+      totalPriceText.textContent = `$${total.toFixed(2)}`;
+      priceBadge.textContent = `Est: $${total.toFixed(2)}`;
+
+      document.getElementById('modalPrice').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('modalPriceInline').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('modalKofiBtnPrice').textContent = `$${total.toFixed(2)}`;
+      return total;
+    }
+
+    function buildPayload() {
+      return {
+        type: letterType.value,
+        to: toName.value,
+        from: fromName.value,
+        title: letterTitle.value,
+        body: letterBody.value,
+        style: selectedStyle,
+        persona: receiverPersona.value,
+        color: envelopeColor.value,
+        sealShape: sealShape.value,
+        sealIcon: sealIcon.value,
+        sealTag: sealTag.value,
+        budgetSplit: budgetSplitType.value,
+        budgetAmount: budgetAmount.value,
+        budgetNote: budgetNote.value,
+        q1: qaQ1.value,
+        a1: qaA1.value,
+        q2: qaQ2.value,
+        a2: qaA2.value,
+        quote: quotedPreviousLetter
+      };
+    }
+
+    function generateShareUrl() {
+      const encoded = btoa(encodeURIComponent(JSON.stringify(buildPayload())));
+      return `${window.location.origin}${window.location.pathname}?letter=${encoded}`;
+    }
+
+    function updatePreview() {
+      const currentOccasion = occasionTemplates[letterType.value] || occasionTemplates.custom;
+      previewTypeBadge.textContent = currentOccasion.label;
+      previewCornerIcon.textContent = sealIcon.value || currentOccasion.icon;
+
+      previewTo.textContent = toName.value || 'Someone Special';
+      previewFrom.textContent = fromName.value || 'Anonymous';
+      previewTitle.textContent = letterTitle.value || currentOccasion.title;
+      previewBody.textContent = letterBody.value || '';
+      previewPersonaBadge.textContent = receiverPersona.value;
+      previewPersonaPill.textContent = receiverPersona.value;
+
+      const cleanTag = (sealTag.value || 'D&O').toUpperCase().slice(0, 4);
+      previewSealIcon.textContent = sealIcon.value;
+      previewSealTag.textContent = cleanTag;
+      previewMiniSealTag.textContent = cleanTag;
+
+      // Sync Sealed Overlay Seal
+      sealedRecipientText.textContent = `For: ${toName.value || 'Someone Special'}`;
+      overlaySealIcon.textContent = sealIcon.value;
+      overlaySealTag.textContent = cleanTag;
+
+      const sealBgMap = {
+        rose: 'bg-rose-600 text-white',
+        cream: 'bg-amber-700 text-amber-50',
+        sky: 'bg-sky-600 text-white',
+        midnight: 'bg-stone-900 text-white'
+      };
+      const sealToneClass = sealBgMap[envelopeColor.value] || 'bg-rose-600 text-white';
+      customSealBadge.className = `seal-${sealShape.value} px-3.5 py-2 flex items-center gap-1.5 transition-all duration-200 ${sealToneClass}`;
+      breakSealBtn.className = `seal-${sealShape.value} px-6 py-4 hover:opacity-95 flex flex-col items-center gap-1 transition cursor-pointer ${sealToneClass}`;
+
+      letterPreviewCard.className = `theme-${selectedStyle} rounded-2xl p-6 sm:p-8 transition-all duration-300`;
+
+      const colorMap = {
+        rose: 'bg-rose-200/80 border-rose-300 text-rose-950',
+        cream: 'bg-amber-100/90 border-amber-300 text-amber-950',
+        sky: 'bg-sky-200/80 border-sky-300 text-sky-950',
+        midnight: 'bg-stone-800 border-stone-700 text-white'
+      };
+      envelopeHeader.className = `mb-4 p-4 rounded-2xl border flex items-center justify-between gap-3 ${colorMap[envelopeColor.value]}`;
+
+      // Quoted Previous Letter Thread Preview
+      if (quotedPreviousLetter && quotedPreviousLetter.snippet) {
+        previewReplyQuoteBox.classList.remove('hidden');
+        previewReplyQuoteHeader.textContent = `↩️ Letter #${quotedPreviousLetter.turn || 1} from ${quotedPreviousLetter.from || 'Pen Pal'}: "${quotedPreviousLetter.title || ''}"`;
+        previewReplyQuoteBody.textContent = `"${quotedPreviousLetter.snippet}"`;
+      } else {
+        previewReplyQuoteBox.classList.add('hidden');
+      }
+
+      // Special Date & Wedding Budget Sharing + Q&A Visibility & Content
+      if (isDateOrWedding()) {
+        specialDateWeddingBox.classList.remove('hidden');
+        previewDateWeddingSection.classList.remove('hidden');
+        const modeLabel = letterType.value === 'wedding' ? 'WEDDING MODE' : 'DATE MODE';
+        specialModeTag.textContent = modeLabel;
+        previewSpecialHeading.textContent = letterType.value === 'wedding'
+          ? '🕊️ Wedding Budget Sharing & Q&A'
+          : '💘 Date Budget Sharing & Q&A';
+
+        previewBudgetPill.textContent = `${budgetSplitType.value} • ${budgetAmount.value || 'TBD'}`;
+        previewBudgetNote.textContent = budgetNote.value || '';
+        previewQ1.textContent = `Q: ${qaQ1.value || ''}`;
+        previewA1.textContent = `A: ${qaA1.value || ''}`;
+        previewQ2.textContent = `Q: ${qaQ2.value || ''}`;
+        previewA2.textContent = `A: ${qaA2.value || ''}`;
+      } else {
+        specialDateWeddingBox.classList.add('hidden');
+        previewDateWeddingSection.classList.add('hidden');
+      }
+    }
+
+    // Activate Pen Pal Reply Mode (Swaps To/From + Quotes Previous Message)
+    function enterPenPalReplyMode() {
+      const prevFrom = fromName.value || 'Pen Pal';
+      const prevTo = toName.value || 'Me';
+      const prevTitle = letterTitle.value || 'Previous Letter';
+      const prevSnippet = (letterBody.value || '').slice(0, 180) + ((letterBody.value || '').length > 180 ? '...' : '');
+      const nextTurn = (quotedPreviousLetter && quotedPreviousLetter.turn ? quotedPreviousLetter.turn : 1) + 1;
+
+      quotedPreviousLetter = {
+        from: prevFrom,
+        title: prevTitle,
+        snippet: prevSnippet,
+        turn: nextTurn
+      };
+
+      isPenPalReplyMode = true;
+      toName.value = prevFrom;
+      fromName.value = prevTo;
+      letterType.value = 'penpal';
+      letterTitle.value = `Re: ${prevTitle.replace(/^Re:\s*/i, '')}`;
+      letterBody.value = '';
+      letterBody.placeholder = 'Write your pen pal reply here...';
+      sealIcon.value = '✒️';
+      sealTag.value = `#${nextTurn}`;
+
+      penPalModeBadge.classList.remove('hidden');
+      replyQuoteEditorBox.classList.remove('hidden');
+      replyQuoteEditorText.textContent = `From ${prevFrom}: "${prevSnippet}"`;
+      generatePenPalReplyBtn.classList.remove('hidden');
+      openCheckoutBtn.textContent = 'Or Send with Ko-fi Tip ($2–$8) →';
+
+      updatePreview();
+      calculatePrice();
+      document.getElementById('controlsColumn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      letterBody.focus();
+    }
+
+    document.getElementById('replyAsPenPalBtn').addEventListener('click', enterPenPalReplyMode);
+
+    cancelReplyModeBtn.addEventListener('click', () => {
+      isPenPalReplyMode = false;
+      quotedPreviousLetter = null;
+      penPalModeBadge.classList.add('hidden');
+      replyQuoteEditorBox.classList.add('hidden');
+      generatePenPalReplyBtn.classList.add('hidden');
+      openCheckoutBtn.textContent = 'Proceed to Ko-fi & Send Letter →';
+      updatePreview();
+      calculatePrice();
+    });
+
+    // Generate Free Pen Pal Reply Link directly
+    generatePenPalReplyBtn.addEventListener('click', () => {
+      const shareUrl = generateShareUrl();
+      document.getElementById('modalHeading').textContent = 'Your Pen Pal Reply Envelope is Ready!';
+      document.getElementById('modalPaidInstructions').classList.add('hidden');
+      document.getElementById('modalRefBox').classList.add('hidden');
+      document.getElementById('modalKofiCtaText').textContent = 'Optional: Support Studio on Ko-fi';
+      document.getElementById('generatedShareUrl').value = shareUrl;
+      document.getElementById('shareResultBox').classList.remove('hidden');
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    });
+
+    // Envelope Animation Trigger
+    function showSealedEnvelope() {
+      breakSealBtn.classList.remove('unsealing');
+      openedEnvelopeContent.classList.add('hidden');
+      openedEnvelopeContent.classList.remove('letter-reveal');
+      sealedOverlay.classList.remove('hidden');
+      sealedOverlay.classList.add('flex');
+    }
+
+    breakSealBtn.addEventListener('click', () => {
+      breakSealBtn.classList.add('unsealing');
+      setTimeout(() => {
+        sealedOverlay.classList.add('hidden');
+        sealedOverlay.classList.remove('flex');
+        openedEnvelopeContent.classList.remove('hidden');
+        void openedEnvelopeContent.offsetWidth;
+        openedEnvelopeContent.classList.add('letter-reveal');
+      }, 480);
+    });
+
+    document.getElementById('replayEnvelopeBtn').addEventListener('click', () => {
+      showSealedEnvelope();
+      document.getElementById('envelopeBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Occasion Change Handler
+    letterType.addEventListener('change', () => {
+      const preset = occasionTemplates[letterType.value];
+      if (!preset) return;
+
+      letterTitle.value = preset.title;
+      letterBody.value = preset.body;
+      envelopeColor.value = preset.seal;
+      sealIcon.value = preset.icon;
+      sealTag.value = preset.tag;
+      sealShape.value = preset.sealShape;
+
+      if (preset.budgetSplit) budgetSplitType.value = preset.budgetSplit;
+      if (preset.budgetAmount) budgetAmount.value = preset.budgetAmount;
+      if (preset.budgetNote) budgetNote.value = preset.budgetNote;
+      if (preset.q1) qaQ1.value = preset.q1;
+      if (preset.a1) qaA1.value = preset.a1;
+      if (preset.q2) qaQ2.value = preset.q2;
+      if (preset.a2) qaA2.value = preset.a2;
+
+      if (letterType.value === 'rip') {
+        setActiveStyleButton('clean');
+        toneHintText.textContent = "Respectful tone applied (Clean / Minimal recommended for condolences).";
+      } else {
+        setActiveStyleButton(preset.recommendedStyle);
+        toneHintText.textContent = "Date & Wedding automatically unlock Budget Sharing & Q&A below.";
+      }
+
+      updatePreview();
+      calculatePrice();
+    });
+
+    // Style Button Clicks
+    styleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveStyleButton(btn.dataset.style);
+        updatePreview();
+        calculatePrice();
+      });
+    });
+
+    // Live Inputs
+    [
+      toName, fromName, letterTitle, letterBody, receiverPersona, envelopeColor,
+      sealShape, sealIcon, sealTag, budgetSplitType, budgetAmount, budgetNote,
+      qaQ1, qaA1, qaQ2, qaA2
+    ].forEach(el => {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    });
+
+    emailDeliveryToggle.addEventListener('change', () => {
+      receiverEmail.disabled = !emailDeliveryToggle.checked;
+      calculatePrice();
+    });
+
+    // Photo Upload Handler
+    photoUpload.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, 3);
+      uploadedPhotos = [];
+      previewPhotosGrid.innerHTML = '';
+
+      if (files.length === 0) {
+        previewPhotosGrid.classList.add('hidden');
+        clearPhotosBtn.classList.add('hidden');
+        calculatePrice();
+        return;
+      }
+
+      clearPhotosBtn.classList.remove('hidden');
+      previewPhotosGrid.classList.remove('hidden');
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedPhotos.push(ev.target.result);
+          const card = document.createElement('div');
+          card.className = 'bg-white p-2 pb-4 rounded-xl shadow-md border border-stone-200 rotate-' + (idx % 2 === 0 ? '1' : '-1');
+          card.innerHTML = `
+            <img src="${ev.target.result}" alt="Memory ${idx + 1}" class="w-full h-32 object-cover rounded-lg mb-1.5" />
+            <p class="text-[10px] text-center text-stone-500 font-semibold">Memory #${idx + 1}</p>
+          `;
+          previewPhotosGrid.appendChild(card);
+          calculatePrice();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    clearPhotosBtn.addEventListener('click', () => {
+      photoUpload.value = '';
+      uploadedPhotos = [];
+      previewPhotosGrid.innerHTML = '';
+      previewPhotosGrid.classList.add('hidden');
+      clearPhotosBtn.classList.add('hidden');
+      calculatePrice();
+    });
+
+    // Modal Logic
+    const checkoutModal = document.getElementById('checkoutModal');
+    document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+      const total = calculatePrice();
+      document.getElementById('modalHeading').textContent = 'Complete Your Ko-fi Send';
+      document.getElementById('modalPaidInstructions').classList.remove('hidden');
+      document.getElementById('modalRefBox').classList.remove('hidden');
+      document.getElementById('shareResultBox').classList.add('hidden');
+      document.getElementById('modalKofiCtaText').innerHTML = `Pay <span id="modalKofiBtnPrice">$${Math.max(2, total).toFixed(2)}</span> on Ko-fi`;
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    });
+
+    document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+      const ref = document.getElementById('kofiRefInput').value.trim();
+      if (!ref) {
+        alert('Please enter your Ko-fi supporter name or reference first.');
+        return;
+      }
+
+      document.getElementById('generatedShareUrl').value = generateShareUrl();
+      document.getElementById('shareResultBox').classList.remove('hidden');
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const input = document.getElementById('generatedShareUrl');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('Copied! You can now send this sealed envelope link.');
+    });
+
+    // Load Shared Letter from URL (?letter=...)
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const letterParam = params.get('letter');
+      if (letterParam) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(atob(letterParam)));
+          if (decoded.type && occasionTemplates[decoded.type]) {
+            letterType.value = decoded.type;
+          }
+          toName.value = decoded.to || '';
+          fromName.value = decoded.from || '';
+          letterTitle.value = decoded.title || '';
+          letterBody.value = decoded.body || '';
+          setActiveStyleButton(decoded.style || 'clean');
+          receiverPersona.value = decoded.persona || '✨ Any Gender / Neutral';
+          envelopeColor.value = decoded.color || 'rose';
+          if (decoded.sealShape) sealShape.value = decoded.sealShape;
+          if (decoded.sealIcon) sealIcon.value = decoded.sealIcon;
+          if (decoded.sealTag) sealTag.value = decoded.sealTag;
+          if (decoded.budgetSplit) budgetSplitType.value = decoded.budgetSplit;
+          if (decoded.budgetAmount) budgetAmount.value = decoded.budgetAmount;
+          if (decoded.budgetNote) budgetNote.value = decoded.budgetNote;
+          if (decoded.q1) qaQ1.value = decoded.q1;
+          if (decoded.a1) qaA1.value = decoded.a1;
+          if (decoded.q2) qaQ2.value = decoded.q2;
+          if (decoded.a2) qaA2.value = decoded.a2;
+          if (decoded.quote) quotedPreviousLetter = decoded.quote;
+
+          updatePreview();
+          showSealedEnvelope();
+        } catch (err) {
+          console.error('Invalid letter link');
+          updatePreview();
+        }
+      } else {
+        updatePreview();
+      }
+      calculatePrice();
+    });
+
+  </script>
+
+        <!-- Footer -->
+  <footer class="mt-16 border-t border-stone-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-stone-600">
+      <div>
+        <p class="font-bold text-stone-900 uppercase">DELUSIONAL &amp; ORGANIZED</p>
+        <p class="text-stone-500 mt-0.5">
+          Free (1–3 sends, code <span class="font-semibold text-stone-800">LOVE</span>) • Personal ($9/mo, up to 30 sends) • 100-Letter Batches (renew anytime)
+        </p>
+        <p class="text-stone-500 mt-0.5">
+          No separate purchase needed—pay your estimate on Ko-fi via donation or tip ($2, $5, or $8 guides).
+        </p>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap font-semibold">
+        <a href="./free.html" class="text-stone-800 hover:underline">Free (Code LOVE)</a>
+        <a href="./partnership.html" class="text-emerald-800 hover:underline">Personal &amp; 100-Letter Batches</a>
+        <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 hover:underline">Ko-fi Tip / Estimate ($2 / $5 / $8)</a>
+        <a href="#studio" class="text-stone-900 hover:underline">Back to Studio</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
